@@ -1,0 +1,51 @@
+name: README CI
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_run:
+    workflows: ["Summary CI", "Response Time CI"]
+    types: [completed]
+  push:
+    branches: [master]
+    paths: ["scripts/readme.mjs", ".github/workflows/readme.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the script reads when each site was first monitored from git history
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw panels
+        run: node scripts/readme.mjs
+
+      - name: Commit if changed
+        run: |
+          git add .github/readme
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "Jovan Vasilevski"
+          git config user.email "jovanvasilevski9@gmail.com"
+          git commit -m "chore: refresh readme panels [skip ci]"
+          # upptime pushes often, so rebase onto whatever landed meanwhile
+          for i in 1 2 3; do
+            git pull --rebase origin master && git push origin HEAD:master && exit 0
+            sleep 5
+          done
+          exit 1

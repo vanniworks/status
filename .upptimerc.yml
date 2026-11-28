@@ -8,6 +8,8 @@ sites:
     url: https://vanni.mk
   - name: Izdavaj
     url: https://izdavaj.mk
+  - name: Sterling Hydro
+    url: https://sterlinghydro.com
   # - name: Ilince
   #   url: https://ilince.mk # add once it is live
 

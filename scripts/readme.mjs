@@ -21,8 +21,19 @@ const C = {
   r: '#F0402A',
   up: '#C6F432',
 };
-const FONT = `ui-monospace,'JetBrains Mono',SFMono-Regular,Menlo,Consolas,monospace`;
+// SterlingHydro's type: Geist Mono for the readouts, Plus Jakarta Sans for names and numbers.
+// Embedded as data URIs (an SVG shown as <img> can't load fonts from anywhere else).
+const FONT = `'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;
+const DISPLAY = `'Plus Jakarta Sans',system-ui,sans-serif`;
 const CH = 0.6; // monospace advance per px of font size; textLength pins it exactly
+const FACES = (
+  await Promise.all(
+    [['Geist Mono', 'GeistMono'], ['Plus Jakarta Sans', 'PlusJakartaSans']].map(async ([fam, file]) => {
+      const b64 = (await readFile(`scripts/fonts/${file}.woff2`)).toString('base64');
+      return `@font-face{font-family:'${fam}';font-weight:100 900;src:url(data:font/woff2;base64,${b64}) format('woff2')}`;
+    })
+  )
+).join('');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const host = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -200,11 +211,9 @@ function hero() {
   // glitch wordmark
   const TS = 132;
   const word = 'STATUS';
-  const tl = r2(word.length * TS * CH * 1.12);
-  const wx = r2(640 - tl / 2);
   const wy = 236;
   const wordText = (fill, extra = '') =>
-    `<text x="${wx}" y="${wy}" font-size="${TS}" font-weight="800" textLength="${tl}" lengthAdjust="spacingAndGlyphs" fill="${fill}" ${extra}>${word}</text>`;
+    `<text class="d" x="640" y="${wy}" text-anchor="middle" font-size="${TS}" font-weight="300" letter-spacing="-3" fill="${fill}" ${extra}>${word}</text>`;
 
   const stats = [
     ['monitors', pad(sites.length)],
@@ -216,7 +225,8 @@ function hero() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="VanniWorks status: ${esc(overall.label)}">
 <title>VanniWorks status: ${esc(overall.label)}</title>
 <style>
-text{font-family:${FONT};white-space:pre}
+${FACES}
+text{font-family:${FONT};white-space:pre}.d{font-family:${DISPLAY}}
 .rn{fill:url(#rain);font-size:13px;animation:rn linear infinite}
 @keyframes rn{from{transform:translateY(-360px)}to{transform:translateY(${H + 20}px)}}
 .tc{transform-box:fill-box;transform-origin:0 50%}
@@ -263,7 +273,7 @@ ${brackets(18, 18, W - 36, H - 36)}
 <text x="${W - 44}" y="45" text-anchor="end">[ uptime monitor ]</text>
 </g>
 <text x="640" y="${wy - 118}" text-anchor="middle" font-size="15" letter-spacing="9" fill="${C.o}">VANNIWORKS /</text>
-<g class="flk">${wordText('url(#fire)')}</g>
+<g class="flk">${wordText(C.text)}</g>
 <g clip-path="url(#band1)"><g class="g1">${wordText(C.cream)}</g></g>
 <g clip-path="url(#band2)"><g class="g2">${wordText(C.r)}</g></g>
 <text x="640" y="${wy + 36}" text-anchor="middle" font-size="13" letter-spacing="4" fill="${overall.c}">[ ${esc(overall.label.toUpperCase())} ]</text>
@@ -326,18 +336,18 @@ function monitors() {
 <circle cx="96" cy="${cy}" r="5" fill="none" stroke="${c}" stroke-width="1.5" class="ring" style="animation-delay:${r2(i * 0.35)}s"/>
 <circle cx="96" cy="${cy}" r="5" fill="none" stroke="${c}" stroke-width="1.5" class="ring" style="animation-delay:${r2(i * 0.35 + 1.1)}s"/>
 <rect x="91" y="${cy - 5}" width="10" height="10" fill="${c}"/>
-<text x="128" y="${cy - 3}" font-size="22" font-weight="700" fill="${C.text}">${esc(s.name)}</text>
+<text class="d" x="128" y="${cy - 3}" font-size="22" font-weight="600" fill="${C.text}">${esc(s.name)}</text>
 <text x="128" y="${cy + 20}" font-size="13" fill="${C.mid}">${esc(s.host)} <tspan fill="${c}">${s.code || '---'} ${esc(s.status)}</tspan></text>
 <g id="b${i}">${bars}</g>
 <clipPath id="bc${i}">${s.bars.map((_, j) => `<rect x="${BX + j * (BW + BG)}" y="${cy - 28}" width="${BW}" height="${BH}"/>`).join('')}</clipPath>
 <rect x="${BX - 80}" y="${cy - 28}" width="80" height="${BH}" fill="url(#sweep)" clip-path="url(#bc${i})" class="sw" style="animation-delay:${r2(1.4 + i * 0.45)}s"/>
 <text x="${BX}" y="${cy + 26}" font-size="11" fill="${C.dim}" letter-spacing="1">30 days ago</text>
 <text x="${barsEnd}" y="${cy + 26}" font-size="11" fill="${C.dim}" letter-spacing="1" text-anchor="end">today</text>
-<text x="${LX}" y="${cy - 6}" font-size="22" font-weight="700" fill="${C.text}">${s.ms}<tspan font-size="13" font-weight="400" fill="${C.mid}"> ms</tspan></text>
+<text x="${LX}" y="${cy - 6}" fill="${C.text}"><tspan class="d" font-size="22" font-weight="600">${s.ms}</tspan><tspan font-size="13" font-weight="400" fill="${C.mid}"> ms</tspan></text>
 <rect x="${LX}" y="${cy + 10}" width="${LW}" height="4" fill="${C.line}"/>
 <rect x="${LX}" y="${cy + 10}" width="${lw}" height="4" fill="${msColor(s.ms)}" class="lat" style="animation-delay:${r2(0.6 + i * 0.12)}s"/>
 <text x="${LX}" y="${cy + 30}" font-size="11" fill="${C.dim}" letter-spacing="1">response</text>
-<text x="${W - 40}" y="${cy - 3}" font-size="22" font-weight="700" fill="${C.text}" text-anchor="end">${esc(s.uptime)}</text>
+<text class="d" x="${W - 40}" y="${cy - 3}" font-size="22" font-weight="600" fill="${C.text}" text-anchor="end">${esc(s.uptime)}</text>
 <text x="${W - 40}" y="${cy + 20}" font-size="11" fill="${C.dim}" letter-spacing="1" text-anchor="end">uptime 30d</text>
 </g>`;
     })
@@ -358,7 +368,8 @@ function monitors() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Monitors: ${esc(sites.map((s) => `${s.name} ${s.status} ${s.uptime}`).join(', '))}">
 <title>Monitors</title>
 <style>
-text{font-family:${FONT};white-space:pre}
+${FACES}
+text{font-family:${FONT};white-space:pre}.d{font-family:${DISPLAY}}
 .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.16,1,.3,1) both}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .lat{transform-box:fill-box;transform-origin:0 50%;animation:fill 1.4s cubic-bezier(.16,1,.3,1) both}

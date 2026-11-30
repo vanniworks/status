@@ -43,7 +43,7 @@
 
 <div align="center">
 
-<img src=".github/readme/fire.svg" alt="" width="100%">
+<img src=".github/readme/fire.webp" alt="" width="100%">
 
 <sub>powered by <a href="https://github.com/upptime/upptime">upptime</a> &nbsp;/&nbsp; code: <a href="./LICENSE">MIT</a> &copy; Anand Chowdhary &nbsp;/&nbsp; data in <code>./history</code>: <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></sub>
 

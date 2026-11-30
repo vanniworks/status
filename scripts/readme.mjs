@@ -116,6 +116,12 @@ const brackets = (x, y, w, h, s = 28) =>
 
 // ---------- hero ----------
 
+// "STATUS" in Plus Jakarta Sans ExtraBold, 150px, centred on x 640 with its baseline at y 240
+// (outlines cut once with fontTools from fonts/PlusJakartaSans-800). The wordmark is these
+// letters filled with rows of 0/1, like the VANNI on the profile banner.
+const STATUS_PATH = 'M406.5 241.8Q396 241.8 386.8 238Q377.6 234.2 370.9 227.1Q364.2 220.1 360.9 210.4L379.9 201.9Q384.1 211.1 391.6 216.3Q399 221.6 408 221.6Q412.8 221.6 416.2 220.1Q419.7 218.6 421.6 215.9Q423.6 213.3 423.6 209.7Q423.6 205.8 421.2 203Q418.8 200.2 413.7 198.6L391.8 191.4Q378.4 187.1 371.7 179Q364.9 171 364.9 159.8Q364.9 149.9 369.8 142.4Q374.7 134.9 383.5 130.7Q392.2 126.5 403.6 126.5Q413.7 126.5 422.2 129.9Q430.8 133.4 437 139.7Q443.2 145.9 446.4 154.8L427.5 163.4Q424.3 155.6 418 151.1Q411.8 146.7 403.6 146.7Q399 146.7 395.4 148.2Q391.8 149.7 389.9 152.5Q387.9 155.2 387.9 158.9Q387.9 162.8 390.4 165.7Q393 168.6 398.1 170.2L419.5 177.2Q433 181.5 439.7 189.3Q446.4 197.1 446.4 208.3Q446.4 218.1 441.3 225.7Q436.2 233.2 427.3 237.5Q418.3 241.8 406.5 241.8ZM481 240V148.5H452.6V128.2H532.1V148.5H504.2V240ZM533.4 240 571.2 128.2H602.1L639.9 240H614.6L607.1 217.2H566.1L558.6 240ZM572.6 196.9H600.6L583.5 144.2H589.8ZM669.6 240V148.5H641.2V128.2H720.7V148.5H692.8V240ZM774.7 241.8Q761.5 241.8 751.1 236.2Q740.8 230.7 734.9 221Q728.9 211.3 728.9 199.1V128.2H752.2V197.6Q752.2 204.2 755.1 209.5Q758 214.8 763.1 217.8Q768.2 220.8 774.7 220.8Q781.3 220.8 786.3 217.8Q791.3 214.8 794.3 209.5Q797.2 204.2 797.2 197.6V128.2H820.4V199.1Q820.4 211.3 814.5 221Q808.6 230.7 798.2 236.2Q787.9 241.8 774.7 241.8ZM877.5 241.8Q867 241.8 857.8 238Q848.6 234.2 841.9 227.1Q835.2 220.1 831.9 210.4L851 201.9Q855.2 211.1 862.6 216.3Q870 221.6 879 221.6Q883.8 221.6 887.3 220.1Q890.7 218.6 892.7 215.9Q894.6 213.3 894.6 209.7Q894.6 205.8 892.2 203Q889.8 200.2 884.7 198.6L862.8 191.4Q849.5 187.1 842.7 179Q836 171 836 159.8Q836 149.9 840.9 142.4Q845.7 134.9 854.5 130.7Q863.3 126.5 874.7 126.5Q884.7 126.5 893.3 129.9Q901.8 133.4 908.1 139.7Q914.3 145.9 917.4 154.8L898.5 163.4Q895.4 155.6 889.1 151.1Q882.8 146.7 874.7 146.7Q870 146.7 866.4 148.2Q862.8 149.7 860.9 152.5Q858.9 155.2 858.9 158.9Q858.9 162.8 861.5 165.7Q864 168.6 869.1 170.2L890.6 177.2Q904.1 181.5 910.8 189.3Q917.4 197.1 917.4 208.3Q917.4 218.1 912.3 225.7Q907.2 233.2 898.3 237.5Q889.4 241.8 877.5 241.8Z';
+const STATUS_BOX = { top: 126, bottom: 242, left: 352, right: 928 };
+
 function hero() {
   const H = 480;
   const rand = rng(1990);
@@ -212,8 +218,19 @@ function hero() {
   const TS = 132;
   const word = 'STATUS';
   const wy = 236;
-  const wordText = (fill, extra = '') =>
-    `<text class="d" x="640" y="${wy}" text-anchor="middle" font-size="${TS}" font-weight="300" letter-spacing="-3" fill="${fill}" ${extra}>${word}</text>`;
+  // the letters' digits: rows of 0/1 in Geist Mono, clipped to the outline; a few rows flash cream
+  const DF = 8.6; // digit size
+  const rows = [];
+  const flash = [];
+  for (let y = STATUS_BOX.top, k = 0; y <= STATUS_BOX.bottom + DF; y += DF, k++) {
+    const n = Math.ceil((STATUS_BOX.right - STATUS_BOX.left) / (DF * CH));
+    const bits = Array.from({ length: n }, () => (rand() < 0.5 ? '0' : '1')).join('');
+    const t = `<text x="${STATUS_BOX.left}" y="${r2(y)}" font-size="${DF}" font-weight="600" textLength="${r2(n * DF * CH)}">${bits}</text>`;
+    rows.push(t);
+    if (rand() < 0.22) flash.push(`<g class="hf" style="animation-delay:-${r2(rand() * 4)}s">${t}</g>`);
+  }
+  const digits = `<g id="wm" clip-path="url(#wc)">${rows.join('')}</g>`;
+  const wordText = (fill, extra = '') => `<use href="#wm" fill="${fill}" ${extra}/>`;
 
   const stats = [
     ['monitors', pad(sites.length)],
@@ -239,6 +256,8 @@ text{font-family:${FONT};white-space:pre}.d{font-family:${DISPLAY}}
 @keyframes g1{0%,100%{opacity:0;transform:translate(0,0)}8%{opacity:.9;transform:translate(-7px,0)}10%{opacity:0}52%{opacity:.8;transform:translate(5px,0)}53%{opacity:0}77%{opacity:.9;transform:translate(-3px,0)}79%{opacity:0}}
 @keyframes g2{0%,100%{opacity:0;transform:translate(0,0)}8%{opacity:.9;transform:translate(6px,0)}10%{opacity:0}52%{opacity:.8;transform:translate(-8px,0)}54%{opacity:0}78%{opacity:.7;transform:translate(4px,0)}79%{opacity:0}}
 .flk{animation:flk 4s steps(1) infinite}
+.hf{opacity:0;animation:hf 4s steps(1) infinite}
+@keyframes hf{0%,100%{opacity:0}10%{opacity:1}14%{opacity:0}60%{opacity:1}62%{opacity:0}}
 @keyframes flk{0%,100%{opacity:1}31%{opacity:.55}32%{opacity:1}64%{opacity:.75}65%{opacity:1}}
 .live{animation:live 1.6s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes live{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
@@ -259,8 +278,11 @@ ${fire}
 <filter id="blur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
 <clipPath id="band1"><rect x="0" y="${wy - 96}" width="${W}" height="30"/></clipPath>
 <clipPath id="band2"><rect x="0" y="${wy - 44}" width="${W}" height="22"/></clipPath>
+<clipPath id="wc"><path d="${STATUS_PATH}"/></clipPath>
+<linearGradient id="wg" x1="${STATUS_BOX.left}" x2="${STATUS_BOX.right}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.y}"/><stop offset=".5" stop-color="${C.o}"/><stop offset="1" stop-color="${C.r}"/></linearGradient>
 <clipPath id="frame"><rect x="19" y="19" width="${W - 38}" height="${H - 38}"/></clipPath>
 ${strips}
+${digits}
 </defs>
 <rect width="${W}" height="${H}" fill="${C.bg}"/>
 <g mask="url(#rm)" clip-path="url(#frame)">${cols}</g>
@@ -272,8 +294,9 @@ ${brackets(18, 18, W - 36, H - 36)}
 <text x="60" y="45">live / vanniworks.com</text>
 <text x="${W - 44}" y="45" text-anchor="end">[ uptime monitor ]</text>
 </g>
-<text x="640" y="${wy - 118}" text-anchor="middle" font-size="15" letter-spacing="9" fill="${C.o}">VANNIWORKS /</text>
-<g class="flk">${wordText(C.text)}</g>
+<text x="640" y="${wy - 132}" text-anchor="middle" font-size="15" letter-spacing="9" fill="${C.o}">VANNIWORKS /</text>
+<g class="flk">${wordText('url(#wg)')}</g>
+<g clip-path="url(#wc)" fill="${C.cream}">${flash.join('')}</g>
 <g clip-path="url(#band1)"><g class="g1">${wordText(C.cream)}</g></g>
 <g clip-path="url(#band2)"><g class="g2">${wordText(C.r)}</g></g>
 <text x="640" y="${wy + 36}" text-anchor="middle" font-size="13" letter-spacing="4" fill="${overall.c}">[ ${esc(overall.label.toUpperCase())} ]</text>

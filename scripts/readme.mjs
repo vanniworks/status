@@ -3,8 +3,16 @@
 //   .github/readme/monitors.svg  one row per site: status, 30 days of uptime, latency, uptime %
 // Run from the repo root: node scripts/readme.mjs  (no deps). Output is deterministic, so the
 // workflow only commits when the data (or the date) actually changes.
+//
+// Phones: an animated SVG shown as <img> is repainted whole on every frame, so what it costs is
+// everything it draws. The static heavy layers (the 0/1 rain strips, STATUS's digits) are drawn
+// once to pictures by scripts/bake.mjs and embedded from scripts/baked; everything that moves
+// still moves the same way. No masks or filters: the rain's fade is a black overlay (the panel is
+// black under it), the ticker's fade the same, and the heartbeat's glow is wide soft strokes.
+// After changing a baked layer: node scripts/readme.mjs --layers && node scripts/bake.mjs
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const OUT = '.github/readme';
@@ -34,6 +42,23 @@ const FACES = (
     })
   )
 ).join('');
+
+// ---------- baked layers ----------
+const BAKED = 'scripts/baked';
+const LAYERS = {}; // name -> { x, y, w, h, svg }, written by --layers for scripts/bake.mjs
+// a static layer: the baked picture when there is one, else the live SVG (same look, slower)
+function layer(name, x, y, w, h, body, defs = '') {
+  LAYERS[name] = {
+    x, y, w, h,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}"><style>${FACES}text{font-family:${FONT};white-space:pre}</style><defs>${defs}</defs>${body}</svg>`,
+  };
+  try {
+    const b64 = readFileSync(`${BAKED}/${name}.webp`).toString('base64');
+    return `<image x="${x}" y="${y}" width="${w}" height="${h}" href="data:image/webp;base64,${b64}"/>`;
+  } catch {
+    return null;
+  }
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const host = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -128,9 +153,12 @@ function hero() {
 
   // rain: a few strips of 0/1 reused across many columns at different speeds
   const ROWS = 22;
+  const RAIN_GRAD = `<linearGradient id="rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150806" stop-opacity="0"/><stop offset=".75" stop-color="#2a120c"/><stop offset=".96" stop-color="#6a2a08"/><stop offset="1" stop-color="${C.o}"/></linearGradient>`;
   const strips = Array.from({ length: 6 }, (_, k) => {
     const chars = Array.from({ length: ROWS }, () => (rand() < 0.5 ? '0' : '1'));
-    return `<text id="s${k}">${chars.map((c, i) => `<tspan x="0" y="${i * 16}">${c}</tspan>`).join('')}</text>`;
+    const text = (attrs) => `<text ${attrs}>${chars.map((c, i) => `<tspan x="0" y="${i * 16}">${c}</tspan>`).join('')}</text>`;
+    const img = layer(`rain${k}`, -1, -12, 10, ROWS * 16, text('fill="url(#rain)" font-size="13"'), RAIN_GRAD);
+    return img ? `<g id="s${k}">${img}</g>` : text(`id="s${k}"`);
   }).join('');
   const COLS = 52;
   const cols = Array.from({ length: COLS }, (_, i) => {
@@ -220,6 +248,7 @@ function hero() {
   const wy = 236;
   // the letters' digits: rows of 0/1 in JetBrains Mono, clipped to the outline; a few rows flash white
   const DF = 8.6; // digit size
+  const wcDef = `<clipPath id="wc"><path d="${STATUS_PATH}"/></clipPath>`;
   const rows = [];
   const flash = [];
   for (let y = STATUS_BOX.top, k = 0; y <= STATUS_BOX.bottom + DF; y += DF, k++) {
@@ -227,10 +256,27 @@ function hero() {
     const bits = Array.from({ length: n }, () => (rand() < 0.5 ? '0' : '1')).join('');
     const t = `<text x="${STATUS_BOX.left}" y="${r2(y)}" font-size="${DF}" font-weight="600" textLength="${r2(n * DF * CH)}">${bits}</text>`;
     rows.push(t);
-    if (rand() < 0.22) flash.push(`<g class="hf" style="animation-delay:-${r2(rand() * 4)}s">${t}</g>`);
+    if (rand() < 0.22) {
+      const delay = r2(rand() * 4);
+      const img = layer(`flash${flash.length}`, STATUS_BOX.left - 2, r2(y - DF), STATUS_BOX.right - STATUS_BOX.left + 4, DF + 4,
+        `<g clip-path="url(#wc)" fill="${C.cream}">${t}</g>`, wcDef);
+      flash.push(img ? `<g class="hf" style="animation-delay:-${delay}s">${img}</g>` : `<g class="hf" style="animation-delay:-${delay}s" clip-path="url(#wc)" fill="${C.cream}">${t}</g>`);
+    }
   }
   const digits = `<g id="wm" clip-path="url(#wc)">${rows.join('')}</g>`;
-  const wordText = (fill, extra = '') => `<use href="#wm" fill="${fill}" ${extra}/>`;
+  // STATUS in a colour, cut to a band [y, h] if given: baked, or the live digits
+  const wordText = (fill, name, band) => {
+    const [y, h] = band || [STATUS_BOX.top - 4, STATUS_BOX.bottom - STATUS_BOX.top + 8];
+    const img = layer(name, STATUS_BOX.left - 4, y, STATUS_BOX.right - STATUS_BOX.left + 8, h, `<g fill="${fill}">${digits}</g>`, wcDef);
+    if (img) return img;
+    liveDigits = true;
+    return `<use href="#wm" fill="${fill}"/>`;
+  };
+  let liveDigits = false;
+
+  const wordMain = wordText(C.y, 'word');
+  const wordBand1 = wordText(C.cream, 'band1', [wy - 96, 30]);
+  const wordBand2 = wordText(C.r, 'band2', [wy - 44, 22]);
 
   const stats = [
     ['monitors', pad(sites.length)],
@@ -270,22 +316,19 @@ ${css}
 </style>
 <defs>
 ${fire}
-<linearGradient id="rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150806" stop-opacity="0"/><stop offset=".75" stop-color="#2a120c"/><stop offset=".96" stop-color="#6a2a08"/><stop offset="1" stop-color="${C.o}"/></linearGradient>
-<radialGradient id="hole" cx=".5" cy=".5" r=".6"><stop offset=".22" stop-color="#000"/><stop offset=".72" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff"/></radialGradient>
-<mask id="rm"><rect width="${W}" height="${H}" fill="url(#hole)"/></mask>
+${RAIN_GRAD}
+<radialGradient id="holeov" cx=".5" cy=".5" r=".6"><stop offset=".22" stop-color="#000"/><stop offset=".72" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${C.o}" stop-opacity=".2"/><stop offset="1" stop-color="${C.o}" stop-opacity="0"/></radialGradient>
 <linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.cream}" stop-opacity="0"/><stop offset="1" stop-color="${C.cream}" stop-opacity=".14"/></linearGradient>
-<filter id="blur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
 <clipPath id="band1"><rect x="0" y="${wy - 96}" width="${W}" height="30"/></clipPath>
 <clipPath id="band2"><rect x="0" y="${wy - 44}" width="${W}" height="22"/></clipPath>
 <clipPath id="wc"><path d="${STATUS_PATH}"/></clipPath>
-<linearGradient id="wg" x1="${STATUS_BOX.left}" x2="${STATUS_BOX.right}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.y}"/><stop offset=".5" stop-color="${C.y}"/><stop offset="1" stop-color="${C.y}"/></linearGradient>
 <clipPath id="frame"><rect x="19" y="19" width="${W - 38}" height="${H - 38}"/></clipPath>
 ${strips}
-${digits}
+${liveDigits ? digits : ''}
 </defs>
 <rect width="${W}" height="${H}" fill="${C.bg}"/>
-<g mask="url(#rm)" clip-path="url(#frame)">${cols}</g>
+<g clip-path="url(#frame)">${cols}<rect width="${W}" height="${H}" fill="url(#holeov)"/></g>
 <ellipse class="glow" cx="640" cy="${wy - 50}" rx="520" ry="200" fill="url(#halo)"/>
 <rect x="18.5" y="18.5" width="${W - 37}" height="${H - 37}" fill="none" stroke="${C.line}"/>
 ${brackets(18, 18, W - 36, H - 36)}
@@ -295,14 +338,15 @@ ${brackets(18, 18, W - 36, H - 36)}
 <text x="${W - 44}" y="45" text-anchor="end">[ uptime monitor ]</text>
 </g>
 <text x="640" y="${wy - 132}" text-anchor="middle" font-size="15" letter-spacing="9" fill="${C.o}">VANNIWORKS /</text>
-<g class="flk">${wordText('url(#wg)')}</g>
-<g clip-path="url(#wc)" fill="${C.cream}">${flash.join('')}</g>
-<g clip-path="url(#band1)"><g class="g1">${wordText(C.cream)}</g></g>
-<g clip-path="url(#band2)"><g class="g2">${wordText(C.r)}</g></g>
+<g class="flk">${wordMain}</g>
+${flash.join('')}
+<g clip-path="url(#band1)"><g class="g1">${wordBand1}</g></g>
+<g clip-path="url(#band2)"><g class="g2">${wordBand2}</g></g>
 <text x="640" y="${wy + 36}" text-anchor="middle" font-size="13" letter-spacing="4" fill="${overall.c}">[ ${esc(overall.label.toUpperCase())} ]</text>
 ${pings}
 <path d="${d}" fill="none" stroke="${C.line}" stroke-width="2" stroke-linejoin="round"/>
-<path d="${d}" pathLength="1000" fill="none" stroke="url(#fire)" stroke-width="6" stroke-dasharray="${DASH} ${1000 - DASH}" class="beat" filter="url(#blur)" opacity=".7"/>
+<path d="${d}" pathLength="1000" fill="none" stroke="url(#fire)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${DASH} ${1000 - DASH}" class="beat" opacity=".08"/>
+<path d="${d}" pathLength="1000" fill="none" stroke="url(#fire)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${DASH} ${1000 - DASH}" class="beat" opacity=".16"/>
 <path d="${d}" pathLength="1000" fill="none" stroke="url(#fire)" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="${DASH} ${1000 - DASH}" class="beat"/>
 ${flashes}
 <g font-size="11" letter-spacing="1.5">
@@ -412,8 +456,8 @@ ${css}
 <defs>
 ${fire}
 <linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-<mask id="foot"><rect x="40" y="${H - FOOT}" width="${W - 80}" height="${FOOT - 20}" fill="url(#edge)"/></mask>
+<linearGradient id="edgeov" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#000" stop-opacity="0"/><stop offset=".94" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
+<clipPath id="foot"><rect x="40" y="${H - FOOT}" width="${W - 80}" height="${FOOT - 20}"/></clipPath>
 </defs>
 <rect width="${W}" height="${H}" fill="${C.bg}"/>
 <rect x="18.5" y="18.5" width="${W - 37}" height="${H - 37}" fill="none" stroke="${C.line}"/>
@@ -425,7 +469,8 @@ ${brackets(18, 18, W - 36, H - 36, 22)}
 <text x="${r2(pillX + 36)}" y="65" font-size="13" letter-spacing="2" fill="${overall.c}" textLength="${pillTw}">${esc(pill)}</text>
 ${rows}
 <line x1="40" x2="${W - 40}" y1="${H - FOOT}" y2="${H - FOOT}" stroke="${C.line}"/>
-<g mask="url(#foot)"><g class="tk">${Array.from({ length: copies }, (_, k) => tick(r2(40 + k * runW))).join('')}</g></g>
+<g clip-path="url(#foot)"><g class="tk">${Array.from({ length: copies }, (_, k) => tick(r2(40 + k * runW))).join('')}</g></g>
+<rect x="40" y="${H - FOOT}" width="${W - 80}" height="${FOOT - 20}" fill="url(#edgeov)"/>
 </svg>
 `;
 }
@@ -433,4 +478,9 @@ ${rows}
 await mkdir(OUT, { recursive: true });
 await writeFile(`${OUT}/hero.svg`, hero());
 await writeFile(`${OUT}/monitors.svg`, monitors());
+if (process.argv.includes('--layers')) {
+  await mkdir(BAKED, { recursive: true });
+  await writeFile(`${BAKED}/layers.json`, JSON.stringify(LAYERS));
+  console.log(`${Object.keys(LAYERS).length} layers written to ${BAKED}/layers.json (now: node scripts/bake.mjs)`);
+}
 console.log(`readme panels drawn for ${sites.length} sites (${overall.label})`);

@@ -1,0 +1,12 @@
+{
+  "name": "vanniworks-status",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "readme": "node scripts/readme.mjs",
+    "bake": "node scripts/readme.mjs --layers && node scripts/bake.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

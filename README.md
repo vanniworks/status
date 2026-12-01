@@ -6,10 +6,10 @@
 
 <br><br>
 
-<a href="https://vanniworks.github.io/status"><img src="https://img.shields.io/badge/status_page-vanniworks.github.io%2Fstatus-FF8A1F?style=for-the-badge&labelColor=000000" alt="status page"></a>
+<a href="https://vanniworks.github.io/status"><img src="https://img.shields.io/badge/status_page-vanniworks.github.io%2Fstatus-BC442D?style=for-the-badge&labelColor=000000" alt="status page"></a>
 <a href="https://github.com/vanniworks/status/actions/workflows/uptime.yml"><img src="https://img.shields.io/github/actions/workflow/status/vanniworks/status/uptime.yml?style=for-the-badge&label=uptime%20ci&labelColor=000000&color=C6F432" alt="uptime ci"></a>
-<a href="https://github.com/vanniworks/status/issues?q=label%3Astatus"><img src="https://img.shields.io/github/issues/vanniworks/status/status?style=for-the-badge&label=incidents&labelColor=000000&color=FFD23A" alt="incidents"></a>
-<a href="https://vanniworks.com"><img src="https://img.shields.io/badge/built_by-vanniworks.com-F0402A?style=for-the-badge&labelColor=000000" alt="vanniworks.com"></a>
+<a href="https://github.com/vanniworks/status/issues?q=label%3Astatus"><img src="https://img.shields.io/github/issues/vanniworks/status/status?style=for-the-badge&label=incidents&labelColor=000000&color=D4553B" alt="incidents"></a>
+<a href="https://vanniworks.com"><img src="https://img.shields.io/badge/built_by-vanniworks.com-BC442D?style=for-the-badge&labelColor=000000" alt="vanniworks.com"></a>
 
 <br><br>
 

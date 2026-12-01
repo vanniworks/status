@@ -15,20 +15,20 @@ const C = {
   dim: '#5E5E5E',
   mid: '#9C9C9C',
   text: '#F5F3F1',
-  cream: '#FFF1C2',
-  y: '#FFD23A',
-  o: '#FF8A1F',
-  r: '#F0402A',
+  cream: '#FFFFFF',
+  y: '#D4553B', // light clay: binary, degraded
+  o: '#BC442D', // clay: accent
+  r: '#A33B26', // deep clay: outage
   up: '#C6F432',
 };
-// SterlingHydro's type: Geist Mono for the readouts, Plus Jakarta Sans for names and numbers.
+// The vanniworks.com type: JetBrains Mono for the readouts, Archivo Expanded for names and numbers.
 // Embedded as data URIs (an SVG shown as <img> can't load fonts from anywhere else).
-const FONT = `'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;
-const DISPLAY = `'Plus Jakarta Sans',system-ui,sans-serif`;
+const FONT = `'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;
+const DISPLAY = `'Archivo Expanded',system-ui,sans-serif`;
 const CH = 0.6; // monospace advance per px of font size; textLength pins it exactly
 const FACES = (
   await Promise.all(
-    [['Geist Mono', 'GeistMono'], ['Plus Jakarta Sans', 'PlusJakartaSans']].map(async ([fam, file]) => {
+    [['JetBrains Mono', 'JetBrainsMono'], ['Archivo Expanded', 'ArchivoExpanded']].map(async ([fam, file]) => {
       const b64 = (await readFile(`scripts/fonts/${file}.woff2`)).toString('base64');
       return `@font-face{font-family:'${fam}';font-weight:100 900;src:url(data:font/woff2;base64,${b64}) format('woff2')}`;
     })
@@ -110,17 +110,17 @@ const overall =
 const avgMs = sites.length ? Math.round(sites.reduce((a, s) => a + s.ms, 0) / sites.length) : 0;
 const avgUp = sites.length ? (sites.reduce((a, s) => a + parseFloat(s.uptime), 0) / sites.length).toFixed(2) : '0.00';
 
-const fire = `<linearGradient id="fire" x1="0" x2="1"><stop offset="0" stop-color="${C.y}"/><stop offset=".5" stop-color="${C.o}"/><stop offset="1" stop-color="${C.r}"/></linearGradient>`;
+const fire = `<linearGradient id="fire" x1="0" x2="1"><stop offset="0" stop-color="${C.y}"/><stop offset=".5" stop-color="${C.y}"/><stop offset="1" stop-color="${C.y}"/></linearGradient>`;
 const brackets = (x, y, w, h, s = 28) =>
   `<g fill="none" stroke="${C.o}" stroke-width="2"><path d="M${x} ${y + s}V${y}h${s}"/><path d="M${x + w - s} ${y}h${s}v${s}"/><path d="M${x} ${y + h - s}v${s}h${s}"/><path d="M${x + w - s} ${y + h}h${s}v-${s}"/></g>`;
 
 // ---------- hero ----------
 
-// "STATUS" in Plus Jakarta Sans ExtraBold, 150px, centred on x 640 with its baseline at y 240
-// (outlines cut once with fontTools from fonts/PlusJakartaSans-800). The wordmark is these
+// "STATUS" in Archivo Expanded ExtraBold (wdth 118), 126px, centred on x 640 with its baseline at y 240
+// (outlines cut once with fontTools from Archivo, the vanniworks.com headline type). The wordmark is these
 // letters filled with rows of 0/1, like the VANNI on the profile banner.
-const STATUS_PATH = 'M406.5 241.8Q396 241.8 386.8 238Q377.6 234.2 370.9 227.1Q364.2 220.1 360.9 210.4L379.9 201.9Q384.1 211.1 391.6 216.3Q399 221.6 408 221.6Q412.8 221.6 416.2 220.1Q419.7 218.6 421.6 215.9Q423.6 213.3 423.6 209.7Q423.6 205.8 421.2 203Q418.8 200.2 413.7 198.6L391.8 191.4Q378.4 187.1 371.7 179Q364.9 171 364.9 159.8Q364.9 149.9 369.8 142.4Q374.7 134.9 383.5 130.7Q392.2 126.5 403.6 126.5Q413.7 126.5 422.2 129.9Q430.8 133.4 437 139.7Q443.2 145.9 446.4 154.8L427.5 163.4Q424.3 155.6 418 151.1Q411.8 146.7 403.6 146.7Q399 146.7 395.4 148.2Q391.8 149.7 389.9 152.5Q387.9 155.2 387.9 158.9Q387.9 162.8 390.4 165.7Q393 168.6 398.1 170.2L419.5 177.2Q433 181.5 439.7 189.3Q446.4 197.1 446.4 208.3Q446.4 218.1 441.3 225.7Q436.2 233.2 427.3 237.5Q418.3 241.8 406.5 241.8ZM481 240V148.5H452.6V128.2H532.1V148.5H504.2V240ZM533.4 240 571.2 128.2H602.1L639.9 240H614.6L607.1 217.2H566.1L558.6 240ZM572.6 196.9H600.6L583.5 144.2H589.8ZM669.6 240V148.5H641.2V128.2H720.7V148.5H692.8V240ZM774.7 241.8Q761.5 241.8 751.1 236.2Q740.8 230.7 734.9 221Q728.9 211.3 728.9 199.1V128.2H752.2V197.6Q752.2 204.2 755.1 209.5Q758 214.8 763.1 217.8Q768.2 220.8 774.7 220.8Q781.3 220.8 786.3 217.8Q791.3 214.8 794.3 209.5Q797.2 204.2 797.2 197.6V128.2H820.4V199.1Q820.4 211.3 814.5 221Q808.6 230.7 798.2 236.2Q787.9 241.8 774.7 241.8ZM877.5 241.8Q867 241.8 857.8 238Q848.6 234.2 841.9 227.1Q835.2 220.1 831.9 210.4L851 201.9Q855.2 211.1 862.6 216.3Q870 221.6 879 221.6Q883.8 221.6 887.3 220.1Q890.7 218.6 892.7 215.9Q894.6 213.3 894.6 209.7Q894.6 205.8 892.2 203Q889.8 200.2 884.7 198.6L862.8 191.4Q849.5 187.1 842.7 179Q836 171 836 159.8Q836 149.9 840.9 142.4Q845.7 134.9 854.5 130.7Q863.3 126.5 874.7 126.5Q884.7 126.5 893.3 129.9Q901.8 133.4 908.1 139.7Q914.3 145.9 917.4 154.8L898.5 163.4Q895.4 155.6 889.1 151.1Q882.8 146.7 874.7 146.7Q870 146.7 866.4 148.2Q862.8 149.7 860.9 152.5Q858.9 155.2 858.9 158.9Q858.9 162.8 861.5 165.7Q864 168.6 869.1 170.2L890.6 177.2Q904.1 181.5 910.8 189.3Q917.4 197.1 917.4 208.3Q917.4 218.1 912.3 225.7Q907.2 233.2 898.3 237.5Q889.4 241.8 877.5 241.8Z';
-const STATUS_BOX = { top: 126, bottom: 242, left: 352, right: 928 };
+const STATUS_PATH = 'M383.5 241.5Q373.6 241.5 365 240.2Q356.4 238.9 349.9 235.7Q343.4 232.5 339.8 227Q336.1 221.4 336.1 213Q336.1 212.7 336.1 212.2Q336.1 211.8 336.2 211.4H360.3Q360.2 211.8 360.2 212.4Q360.2 212.9 360.2 213.5Q360.2 217.4 362.8 219.6Q365.5 221.9 370.4 222.9Q375.3 223.8 381.8 223.8Q384.7 223.8 387.6 223.6Q390.5 223.4 393.1 222.9Q395.7 222.4 397.7 221.5Q399.8 220.6 400.9 219.3Q402.1 217.9 402.1 216.1Q402.1 213.3 399.4 211.6Q396.7 210 392.2 209Q387.6 207.9 381.9 207.1Q376.2 206.2 370.1 205.1Q364 204 358.2 202.2Q352.5 200.3 348 197.4Q343.4 194.4 340.7 189.7Q338 185.1 338 178.5Q338 171.6 341.3 166.6Q344.6 161.7 350.5 158.5Q356.5 155.3 364.5 153.7Q372.5 152.2 381.9 152.2Q391.3 152.2 399.1 153.7Q407 155.3 412.7 158.5Q418.4 161.7 421.5 166.6Q424.6 171.4 424.6 178V179.7H400.7V178.7Q400.7 176 398.7 173.9Q396.6 171.8 392.6 170.6Q388.6 169.3 382.9 169.3Q376.2 169.3 371.9 170.3Q367.6 171.2 365.5 172.8Q363.4 174.4 363.4 176.4Q363.4 179 366.1 180.6Q368.8 182.1 373.3 183.1Q377.9 184.1 383.6 184.9Q389.3 185.7 395.4 186.8Q401.5 187.9 407.3 189.7Q413 191.4 417.5 194.4Q422.1 197.3 424.8 201.7Q427.5 206.2 427.5 212.6Q427.5 223 421.8 229.3Q416.1 235.7 406.2 238.6Q396.2 241.5 383.5 241.5ZM468.3 240V173.7H433.5V153.7H527.7V173.7H493V240ZM530 240 569.7 153.7H597.7L637.3 240H610.7L604.6 225.8H561.6L555.5 240ZM569.3 207.7H596.9L589.5 189.9Q589 188.7 588.1 186.6Q587.3 184.5 586.4 182Q585.6 179.6 584.8 177.4Q584 175.3 583.6 174H582.7Q581.8 176.3 580.7 179.4Q579.6 182.4 578.5 185.2Q577.4 188.1 576.6 190ZM674.3 240V173.7H639.5V153.7H733.8V173.7H699V240ZM791.9 241.5Q776.1 241.5 765.6 236.8Q755 232.2 749.7 223.2Q744.4 214.2 744.4 201.4V153.7H769.1V200.4Q769.1 211 775 217Q781 222.9 791.9 222.9Q802.9 222.9 808.9 217Q814.8 211 814.8 200.4V153.7H839.5V201.4Q839.5 214.2 834.2 223.2Q828.9 232.2 818.4 236.8Q807.8 241.5 791.9 241.5ZM900.5 241.5Q890.6 241.5 882 240.2Q873.5 238.9 867 235.7Q860.5 232.5 856.8 227Q853.1 221.4 853.1 213Q853.1 212.7 853.1 212.2Q853.2 211.8 853.3 211.4H877.4Q877.3 211.8 877.2 212.4Q877.2 212.9 877.2 213.5Q877.2 217.4 879.9 219.6Q882.6 221.9 887.5 222.9Q892.4 223.8 898.8 223.8Q901.7 223.8 904.6 223.6Q907.5 223.4 910.1 222.9Q912.7 222.4 914.8 221.5Q916.8 220.6 918 219.3Q919.2 217.9 919.2 216.1Q919.2 213.3 916.5 211.6Q913.8 210 909.2 209Q904.6 207.9 898.9 207.1Q893.2 206.2 887.1 205.1Q881 204 875.3 202.2Q869.6 200.3 865 197.4Q860.4 194.4 857.7 189.7Q855 185.1 855 178.5Q855 171.6 858.3 166.6Q861.6 161.7 867.6 158.5Q873.5 155.3 881.5 153.7Q889.5 152.2 898.9 152.2Q908.3 152.2 916.2 153.7Q924 155.3 929.7 158.5Q935.4 161.7 938.5 166.6Q941.6 171.4 941.7 178V179.7H917.8V178.7Q917.8 176 915.7 173.9Q913.6 171.8 909.6 170.6Q905.6 169.3 899.9 169.3Q893.3 169.3 888.9 170.3Q884.6 171.2 882.5 172.8Q880.4 174.4 880.4 176.4Q880.4 179 883.1 180.6Q885.8 182.1 890.4 183.1Q895 184.1 900.7 184.9Q906.4 185.7 912.5 186.8Q918.6 187.9 924.3 189.7Q930 191.4 934.6 194.4Q939.2 197.3 941.9 201.7Q944.5 206.2 944.5 212.6Q944.5 223 938.9 229.3Q933.2 235.7 923.2 238.6Q913.3 241.5 900.5 241.5Z';
+const STATUS_BOX = { top: 152, bottom: 243, left: 336, right: 946 };
 
 function hero() {
   const H = 480;
@@ -218,7 +218,7 @@ function hero() {
   const TS = 132;
   const word = 'STATUS';
   const wy = 236;
-  // the letters' digits: rows of 0/1 in Geist Mono, clipped to the outline; a few rows flash cream
+  // the letters' digits: rows of 0/1 in JetBrains Mono, clipped to the outline; a few rows flash white
   const DF = 8.6; // digit size
   const rows = [];
   const flash = [];
@@ -270,7 +270,7 @@ ${css}
 </style>
 <defs>
 ${fire}
-<linearGradient id="rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140904" stop-opacity="0"/><stop offset=".75" stop-color="#2a1206"/><stop offset=".96" stop-color="#6a2a08"/><stop offset="1" stop-color="${C.o}"/></linearGradient>
+<linearGradient id="rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150806" stop-opacity="0"/><stop offset=".75" stop-color="#2a120c"/><stop offset=".96" stop-color="#6a2a08"/><stop offset="1" stop-color="${C.o}"/></linearGradient>
 <radialGradient id="hole" cx=".5" cy=".5" r=".6"><stop offset=".22" stop-color="#000"/><stop offset=".72" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff"/></radialGradient>
 <mask id="rm"><rect width="${W}" height="${H}" fill="url(#hole)"/></mask>
 <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${C.o}" stop-opacity=".2"/><stop offset="1" stop-color="${C.o}" stop-opacity="0"/></radialGradient>
@@ -279,7 +279,7 @@ ${fire}
 <clipPath id="band1"><rect x="0" y="${wy - 96}" width="${W}" height="30"/></clipPath>
 <clipPath id="band2"><rect x="0" y="${wy - 44}" width="${W}" height="22"/></clipPath>
 <clipPath id="wc"><path d="${STATUS_PATH}"/></clipPath>
-<linearGradient id="wg" x1="${STATUS_BOX.left}" x2="${STATUS_BOX.right}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.y}"/><stop offset=".5" stop-color="${C.o}"/><stop offset="1" stop-color="${C.r}"/></linearGradient>
+<linearGradient id="wg" x1="${STATUS_BOX.left}" x2="${STATUS_BOX.right}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.y}"/><stop offset=".5" stop-color="${C.y}"/><stop offset="1" stop-color="${C.y}"/></linearGradient>
 <clipPath id="frame"><rect x="19" y="19" width="${W - 38}" height="${H - 38}"/></clipPath>
 ${strips}
 ${digits}

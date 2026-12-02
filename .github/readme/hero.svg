@@ -58,15 +58,15 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 <text x="640" y="272" text-anchor="middle" font-size="13" letter-spacing="4" fill="#C6F432">[ ALL SYSTEMS OPERATIONAL ]</text>
 <g style="animation:v0 12.8s steps(1) infinite" opacity="0" class="p0">
 <clipPath id="pc0"><rect x="456.4" y="300" width="367.2" height="26" class="tc" style="animation:t0 12.8s steps(36) infinite"/></clipPath>
-<text x="456.4" y="318" font-size="17" textLength="367.2" clip-path="url(#pc0)"><tspan fill="#BC442D" font-weight="700">&gt;</tspan><tspan fill="#F5F3F1"> ping vanniworks.com</tspan><tspan fill="#C6F432">  200 ok  128ms</tspan></text>
+<text x="456.4" y="318" font-size="17" textLength="367.2" clip-path="url(#pc0)"><tspan fill="#BC442D" font-weight="700">&gt;</tspan><tspan fill="#F5F3F1"> ping vanniworks.com</tspan><tspan fill="#C6F432">  200 ok  124ms</tspan></text>
 <rect x="458.4" y="303" width="10" height="20" fill="#BC442D" class="car" style="animation:c0 12.8s steps(36) infinite, k 1s steps(1) infinite"/>
 </g><g style="animation:v1 12.8s steps(1) infinite" opacity="0" class="">
 <clipPath id="pc1"><rect x="487" y="300" width="306" height="26" class="tc" style="animation:t1 12.8s steps(30) infinite"/></clipPath>
-<text x="487" y="318" font-size="17" textLength="306" clip-path="url(#pc1)"><tspan fill="#BC442D" font-weight="700">&gt;</tspan><tspan fill="#F5F3F1"> ping vanni.mk</tspan><tspan fill="#C6F432">  200 ok  282ms</tspan></text>
+<text x="487" y="318" font-size="17" textLength="306" clip-path="url(#pc1)"><tspan fill="#BC442D" font-weight="700">&gt;</tspan><tspan fill="#F5F3F1"> ping vanni.mk</tspan><tspan fill="#C6F432">  200 ok  287ms</tspan></text>
 <rect x="489" y="303" width="10" height="20" fill="#BC442D" class="car" style="animation:c1 12.8s steps(30) infinite, k 1s steps(1) infinite"/>
 </g><g style="animation:v2 12.8s steps(1) infinite" opacity="0" class="">
 <clipPath id="pc2"><rect x="471.7" y="300" width="336.6" height="26" class="tc" style="animation:t2 12.8s steps(33) infinite"/></clipPath>
-<text x="471.7" y="318" font-size="17" textLength="336.6" clip-path="url(#pc2)"><tspan fill="#BC442D" font-weight="700">&gt;</tspan><tspan fill="#F5F3F1"> ping izdavaj.mk</tspan><tspan fill="#C6F432">  200 ok  1224ms</tspan></text>
+<text x="471.7" y="318" font-size="17" textLength="336.6" clip-path="url(#pc2)"><tspan fill="#BC442D" font-weight="700">&gt;</tspan><tspan fill="#F5F3F1"> ping izdavaj.mk</tspan><tspan fill="#C6F432">  200 ok  1239ms</tspan></text>
 <rect x="473.7" y="303" width="10" height="20" fill="#BC442D" class="car" style="animation:c2 12.8s steps(33) infinite, k 1s steps(1) infinite"/>
 </g><g style="animation:v3 12.8s steps(1) infinite" opacity="0" class="">
 <clipPath id="pc3"><rect x="441.1" y="300" width="397.8" height="26" class="tc" style="animation:t3 12.8s steps(39) infinite"/></clipPath>
@@ -86,7 +86,7 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 <text x="60" y="440" fill="#5E5E5E">monitors <tspan fill="#F5F3F1">04</tspan></text>
 <text x="360" y="440" fill="#5E5E5E">interval <tspan fill="#F5F3F1">5 min</tspan></text>
 <text x="660" y="440" fill="#5E5E5E">uptime 30d <tspan fill="#F5F3F1">100.00%</tspan></text>
-<text x="960" y="440" fill="#5E5E5E">avg response <tspan fill="#F5F3F1">479 ms</tspan></text>
+<text x="960" y="440" fill="#5E5E5E">avg response <tspan fill="#F5F3F1">483 ms</tspan></text>
 </g>
 <rect class="scan" x="19" y="0" width="1242" height="56" fill="url(#sl)" clip-path="url(#frame)"/>
 </svg>

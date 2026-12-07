@@ -46,9 +46,9 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 <rect x="388" y="130" width="80" height="36" fill="url(#sweep)" clip-path="url(#bc0)" class="sw" style="animation-delay:1.4s"/>
 <text x="468" y="184" font-size="11" fill="#5E5E5E" letter-spacing="1">30 days ago</text>
 <text x="884" y="184" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">today</text>
-<text x="930" y="152" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">177</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
+<text x="930" y="152" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">171</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
 <rect x="930" y="168" width="150" height="4" fill="#1F1F1F"/>
-<rect x="930" y="168" width="96.98" height="4" fill="#C6F432" class="lat" style="animation-delay:0.6s"/>
+<rect x="930" y="168" width="96.33" height="4" fill="#C6F432" class="lat" style="animation-delay:0.6s"/>
 <text x="930" y="188" font-size="11" fill="#5E5E5E" letter-spacing="1">response</text>
 <text class="d" x="1240" y="155" font-size="22" font-weight="600" fill="#F5F3F1" text-anchor="end">100.00%</text>
 <text x="1240" y="178" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">uptime 30d</text>
@@ -66,9 +66,9 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 <rect x="388" y="238" width="80" height="36" fill="url(#sweep)" clip-path="url(#bc1)" class="sw" style="animation-delay:1.85s"/>
 <text x="468" y="292" font-size="11" fill="#5E5E5E" letter-spacing="1">30 days ago</text>
 <text x="884" y="292" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">today</text>
-<text x="930" y="260" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">347</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
+<text x="930" y="260" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">332</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
 <rect x="930" y="276" width="150" height="4" fill="#1F1F1F"/>
-<rect x="930" y="276" width="109.59" height="4" fill="#C6F432" class="lat" style="animation-delay:0.72s"/>
+<rect x="930" y="276" width="108.76" height="4" fill="#C6F432" class="lat" style="animation-delay:0.72s"/>
 <text x="930" y="296" font-size="11" fill="#5E5E5E" letter-spacing="1">response</text>
 <text class="d" x="1240" y="263" font-size="22" font-weight="600" fill="#F5F3F1" text-anchor="end">100.00%</text>
 <text x="1240" y="286" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">uptime 30d</text>
@@ -86,9 +86,9 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 <rect x="388" y="346" width="80" height="36" fill="url(#sweep)" clip-path="url(#bc2)" class="sw" style="animation-delay:2.3s"/>
 <text x="468" y="400" font-size="11" fill="#5E5E5E" letter-spacing="1">30 days ago</text>
 <text x="884" y="400" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">today</text>
-<text x="930" y="368" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">1577</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
+<text x="930" y="368" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">1523</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
 <rect x="930" y="384" width="150" height="4" fill="#1F1F1F"/>
-<rect x="930" y="384" width="137.95" height="4" fill="#A33B26" class="lat" style="animation-delay:0.84s"/>
+<rect x="930" y="384" width="137.3" height="4" fill="#A33B26" class="lat" style="animation-delay:0.84s"/>
 <text x="930" y="404" font-size="11" fill="#5E5E5E" letter-spacing="1">response</text>
 <text class="d" x="1240" y="371" font-size="22" font-weight="600" fill="#F5F3F1" text-anchor="end">100.00%</text>
 <text x="1240" y="394" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">uptime 30d</text>
@@ -106,14 +106,14 @@ text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,mon
 <rect x="388" y="454" width="80" height="36" fill="url(#sweep)" clip-path="url(#bc3)" class="sw" style="animation-delay:2.75s"/>
 <text x="468" y="508" font-size="11" fill="#5E5E5E" letter-spacing="1">30 days ago</text>
 <text x="884" y="508" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">today</text>
-<text x="930" y="476" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">286</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
+<text x="930" y="476" fill="#F5F3F1"><tspan class="d" font-size="22" font-weight="600">273</tspan><tspan font-size="13" font-weight="400" fill="#9C9C9C"> ms</tspan></text>
 <rect x="930" y="492" width="150" height="4" fill="#1F1F1F"/>
-<rect x="930" y="492" width="105.97" height="4" fill="#C6F432" class="lat" style="animation-delay:0.96s"/>
+<rect x="930" y="492" width="105.09" height="4" fill="#C6F432" class="lat" style="animation-delay:0.96s"/>
 <text x="930" y="512" font-size="11" fill="#5E5E5E" letter-spacing="1">response</text>
 <text class="d" x="1240" y="479" font-size="22" font-weight="600" fill="#F5F3F1" text-anchor="end">100.00%</text>
 <text x="1240" y="502" font-size="11" fill="#5E5E5E" letter-spacing="1" text-anchor="end">uptime 30d</text>
 </g>
 <line x1="40" x2="1240" y1="536" y2="536" stroke="#1F1F1F"/>
-<g clip-path="url(#foot)"><g class="tk"><text x="40" y="575" font-size="13" textLength="1045.2" fill="#5E5E5E"><tspan fill="#C6F432">■</tspan> vanniworks.com <tspan fill="#9C9C9C">200 177ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> vanni.mk <tspan fill="#9C9C9C">200 347ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> izdavaj.mk <tspan fill="#9C9C9C">200 1577ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> sterlinghydro.com <tspan fill="#9C9C9C">200 286ms</tspan>   ///   </text><text x="1085.2" y="575" font-size="13" textLength="1045.2" fill="#5E5E5E"><tspan fill="#C6F432">■</tspan> vanniworks.com <tspan fill="#9C9C9C">200 177ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> vanni.mk <tspan fill="#9C9C9C">200 347ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> izdavaj.mk <tspan fill="#9C9C9C">200 1577ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> sterlinghydro.com <tspan fill="#9C9C9C">200 286ms</tspan>   ///   </text><text x="2130.4" y="575" font-size="13" textLength="1045.2" fill="#5E5E5E"><tspan fill="#C6F432">■</tspan> vanniworks.com <tspan fill="#9C9C9C">200 177ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> vanni.mk <tspan fill="#9C9C9C">200 347ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> izdavaj.mk <tspan fill="#9C9C9C">200 1577ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> sterlinghydro.com <tspan fill="#9C9C9C">200 286ms</tspan>   ///   </text></g></g>
+<g clip-path="url(#foot)"><g class="tk"><text x="40" y="575" font-size="13" textLength="1045.2" fill="#5E5E5E"><tspan fill="#C6F432">■</tspan> vanniworks.com <tspan fill="#9C9C9C">200 171ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> vanni.mk <tspan fill="#9C9C9C">200 332ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> izdavaj.mk <tspan fill="#9C9C9C">200 1523ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> sterlinghydro.com <tspan fill="#9C9C9C">200 273ms</tspan>   ///   </text><text x="1085.2" y="575" font-size="13" textLength="1045.2" fill="#5E5E5E"><tspan fill="#C6F432">■</tspan> vanniworks.com <tspan fill="#9C9C9C">200 171ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> vanni.mk <tspan fill="#9C9C9C">200 332ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> izdavaj.mk <tspan fill="#9C9C9C">200 1523ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> sterlinghydro.com <tspan fill="#9C9C9C">200 273ms</tspan>   ///   </text><text x="2130.4" y="575" font-size="13" textLength="1045.2" fill="#5E5E5E"><tspan fill="#C6F432">■</tspan> vanniworks.com <tspan fill="#9C9C9C">200 171ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> vanni.mk <tspan fill="#9C9C9C">200 332ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> izdavaj.mk <tspan fill="#9C9C9C">200 1523ms</tspan>   ///   <tspan fill="#C6F432">■</tspan> sterlinghydro.com <tspan fill="#9C9C9C">200 273ms</tspan>   ///   </text></g></g>
 <rect x="40" y="536" width="1200" height="56" fill="url(#edgeov)"/>
 </svg>

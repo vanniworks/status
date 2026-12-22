@@ -48,6 +48,7 @@ async function start() {
   new MutationObserver(verdict).observe($('main'), { childList: true }); // the page draws the verdict again when its data lands
   if (calm || !document.createElement('canvas').getContext('webgl2')) return;
   let sites; try { sites = (await (await fetch(window.__statusData || DATA, { cache: 'no-cache' })).json()).sites.filter((s) => s.checks.length > 1); } catch { return; } if (!sites.length) return;
+  const honest = () => { const v = $('main > article'); if (v && v.classList.contains('up') !== sites.every((s) => s.up)) v.classList.toggle('up'); }; honest(); new MutationObserver(honest).observe($('main'), { childList: true }); // the verdict follows the sites, whatever the page thinks
   const root = build(sites), stage = $('.v-stage', root), canvas = $('canvas', root), tag = $('.v-tag', root), n = sites.length, S = [...root.querySelectorAll('.v-site')], N = [...root.querySelectorAll('.v-nav button')], B = [...root.querySelectorAll('.v-range button')];
   const bar = cards.previousElementSibling; let L, period = 'Month', on = 0;
   const { lake } = await import('./lake.js');

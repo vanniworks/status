@@ -19,6 +19,13 @@ status-website:
   theme: dark
   introTitle: "**VanniWorks** status"
   introMessage: Live uptime and response times for the sites I build and run.
+  faviconSvg: /status/icon.svg
+  customHeadHtml: >-
+    <link rel="stylesheet" href="/status/vanniworks.css">
+    <meta property="og:title" content="VanniWorks status">
+    <meta property="og:description" content="Live uptime and response times for the sites I build and run.">
+    <meta property="og:image" content="https://vanniworks.github.io/status/still.webp">
+    <script type="module" src="/status/status.js"></script>
   navbar:
     - title: Status
       href: /

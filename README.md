@@ -1,26 +1,11 @@
 <div align="center">
+<a href="https://vanniworks.github.io/status"><picture><source media="(max-width: 600px)" type="image/avif" srcset=".github/readme/monument-m.avif"><source media="(max-width: 600px)" srcset=".github/readme/monument-m.webp"><source type="image/avif" srcset=".github/readme/monument.avif"><img src=".github/readme/monument.webp" alt="The vanniworks logo as a monument on a stone island, with a lamp for each site" width="100%" align="top"></picture><picture><source media="(max-width: 600px)" srcset=".github/readme/beat-m.svg"><img src=".github/readme/beat.svg" alt="" width="100%" align="top"></picture><picture><source media="(max-width: 600px)" srcset=".github/readme/status-m.svg"><img src=".github/readme/status.svg" alt="Status of every site: uptime and response time" width="100%" align="top"></picture></a>
 
-<a href="https://vanniworks.github.io/status"><img src=".github/readme/hero.svg" alt="VanniWorks status" width="100%"></a>
-
-<a href="https://vanniworks.github.io/status"><img src=".github/readme/monitors.svg" alt="Monitors" width="100%"></a>
-
-<br><br>
-
-<a href="https://vanniworks.github.io/status"><img src="https://img.shields.io/badge/status_page-vanniworks.github.io%2Fstatus-BC442D?style=for-the-badge&labelColor=000000" alt="status page"></a>
-<a href="https://github.com/vanniworks/status/actions/workflows/uptime.yml"><img src="https://img.shields.io/github/actions/workflow/status/vanniworks/status/uptime.yml?style=for-the-badge&label=uptime%20ci&labelColor=000000&color=C6F432" alt="uptime ci"></a>
-<a href="https://github.com/vanniworks/status/issues?q=label%3Astatus"><img src="https://img.shields.io/github/issues/vanniworks/status/status?style=for-the-badge&label=incidents&labelColor=000000&color=D4553B" alt="incidents"></a>
-<a href="https://vanniworks.com"><img src="https://img.shields.io/badge/built_by-vanniworks.com-BC442D?style=for-the-badge&labelColor=000000" alt="vanniworks.com"></a>
-
-<br><br>
-
-<sub><code>&gt; every 5 minutes github actions pings each site. downtime opens an issue, recovery closes it.</code></sub>
-
+**[Open the live page](https://vanniworks.github.io/status)**, scroll over the lake and touch the stones. GitHub Actions checks every site, opens an issue when one goes down and closes it when it is back.
 </div>
 
-<br>
-
 <details>
-<summary><b>raw numbers</b> <sub>(auto-generated table with response time and uptime per period)</sub></summary>
+<summary><b>All the numbers</b></summary>
 
 <br>
 
@@ -39,12 +24,4 @@
 
 </details>
 
-<br>
-
-<div align="center">
-
-<img src=".github/readme/fire.webp" alt="" width="100%">
-
-<sub>powered by <a href="https://github.com/upptime/upptime">upptime</a> &nbsp;/&nbsp; code: <a href="./LICENSE">MIT</a> &copy; Anand Chowdhary &nbsp;/&nbsp; data in <code>./history</code>: <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a></sub>
-
-</div>
+<sub>Monitoring by [Upptime](https://github.com/upptime/upptime), code [MIT](./LICENSE) &copy; Anand Chowdhary, data in <code>./history</code> under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).</sub>

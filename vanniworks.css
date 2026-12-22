@@ -110,7 +110,7 @@ main > article:active { scale: 0.985; }
   .v-shade { background: linear-gradient(var(--ink), transparent 14%, transparent 42%, rgb(23 20 18 / 0.86) 62%, var(--ink)); }
   .v-range { top: 18px; left: 18px; right: auto; } .v-range button { padding: 13px 18px; }
   .v-site { top: auto; bottom: 92px; translate: none; } .v-site h2 { font-size: clamp(44px, 13.5vw, 64px) !important; max-width: none; } .v-state { margin-top: 10px; font-size: 17px; } .v-site dl { margin: 20px 0 20px !important; gap: 32px !important; } .v-site dd { font-size: 32px !important; }
-  .v-nav { bottom: 14px; } .v-nav button { font-size: 0; min-height: 44px; } .v-tag p { font-size: 15px; } .v-beat { width: 40%; }
+  .v-nav { bottom: 14px; } .v-nav button { font-size: 0; min-height: 44px; } .v-tag p { font-size: 15px; } .v-beat { width: 26%; }
 }
 footer { border: 0 !important; opacity: 0.6; padding: 72px 0 48px; }
 footer a, main a { color: var(--lit); }

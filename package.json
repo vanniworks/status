@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "readme": "node scripts/readme.mjs",
-    "bake": "node scripts/readme.mjs --layers && node scripts/bake.mjs"
+    "site": "sh web/build.sh"
   },
   "devDependencies": {
-    "playwright-core": "^1.65.1"
+    "esbuild": "0.21.5",
+    "three": "0.170.0"
   }
 }

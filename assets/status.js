@@ -2,7 +2,7 @@ const G="https://raw.githubusercontent.com/vanniworks/status/master/.github/read
     <div class="v-in">
       <div class="v-range" role="group" aria-label="Period">${[["Day","24h",1.1],["Week","7d",7.1],["Month","30d",1e4]].map(([o,s,n],i)=>`<button type="button" data-k="${o}" data-d="${n}" aria-pressed="${i===2}">${s}</button>`).join("")}</div>
       <div class="v-sites">${e.map((o,s)=>`<div class="v-site${s?"":" is-on"}"><h2><a target="_self" href="/status/history/${h(o.slug)}"><span>${h(o.name).split(" ").map(n=>`<b><i>${n}</i></b>`).join(" ")}</span></a></h2>
-        <p class="v-state"><b><i>${o.up?"Up":"Down"}, checked ${K(o.checks.at(-1).at)}</i></b></p>
+        <p class="v-state"><b><i>${o.up?"Up":"Down"}, last measured ${K(o.checks.at(-1).at)}</i></b></p>
         <dl><div><dt>average answer</dt><dd><span data-n="time"></span> ms</dd></div><div><dt>uptime</dt><dd data-n="uptime"></dd></div></dl>
         <p class="v-go"><a target="_self" href="/status/history/${h(o.slug)}"><span>History</span></a><a href="${h(o.url)}" target="_blank" rel="noopener"><span>${h(o.url.replace(/^https?:\/\//,""))}</span></a></p></div>`).join("")}</div>
       <div class="v-nav">${e.map((o,s)=>`<button type="button" data-i="${s}"><i></i>${h(o.name)}</button>`).join("")}</div>

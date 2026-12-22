@@ -36,7 +36,7 @@ function build(sites) {
     <div class="v-in">
       <div class="v-range" role="group" aria-label="Period">${[['Day', '24h', 1.1], ['Week', '7d', 7.1], ['Month', '30d', 1e4]].map(([k, l, d], i) => `<button type="button" data-k="${k}" data-d="${d}" aria-pressed="${i === 2}">${l}</button>`).join('')}</div>
       <div class="v-sites">${sites.map((s, i) => `<div class="v-site${i ? '' : ' is-on'}"><h2><a target="_self" href="/status/history/${esc(s.slug)}"><span>${esc(s.name).split(' ').map((w) => `<b><i>${w}</i></b>`).join(' ')}</span></a></h2>
-        <p class="v-state"><b><i>${s.up ? 'Up' : 'Down'}, checked ${ago(s.checks.at(-1).at)}</i></b></p>
+        <p class="v-state"><b><i>${s.up ? 'Up' : 'Down'}, last measured ${ago(s.checks.at(-1).at)}</i></b></p>
         <dl><div><dt>average answer</dt><dd><span data-n="time"></span> ms</dd></div><div><dt>uptime</dt><dd data-n="uptime"></dd></div></dl>
         <p class="v-go"><a target="_self" href="/status/history/${esc(s.slug)}"><span>History</span></a><a href="${esc(s.url)}" target="_blank" rel="noopener"><span>${esc(s.url.replace(/^https?:\/\//, ''))}</span></a></p></div>`).join('')}</div>
       <div class="v-nav">${sites.map((s, i) => `<button type="button" data-i="${i}"><i></i>${esc(s.name)}</button>`).join('')}</div>

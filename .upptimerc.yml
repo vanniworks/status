@@ -21,6 +21,7 @@ status-website:
   introMessage: Live uptime and response times for the sites I build and run.
   faviconSvg: /status/icon.svg
   customHeadHtml: >-
+    <script src="/status/guard.js"></script>
     <link rel="stylesheet" href="/status/vanniworks.css">
     <meta property="og:title" content="VanniWorks status">
     <meta property="og:description" content="Live uptime and response times for the sites I build and run.">

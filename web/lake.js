@@ -118,7 +118,7 @@ float f=.04+.96*pow(1.-clamp(normalize(cameraPosition-vP).y,0.,1.),4.);c=mix(vec
   });
   // loose stones between the islands, so the flight has something to pass
   { const rnd = random(7), im = new T.InstancedMesh(geo, stone(), sites.length * 14); im.castShadow = true; im.frustumCulled = false;
-    for (let i = 0; i < im.count; i++) { const x = (i / 14) * GAP - GAP * 0.1, m = Math.abs(((x / GAP) % 1) - 0.5) * 2; im.setMatrixAt(i, M.compose(P.set(x, m > 0.42 ? -1 : 0.1 + rnd() * 0.5, -9 + rnd() * 17), Q, Z)); im.setColorAt(i, C.set('#8a7d74').multiplyScalar(0.7 + rnd() * 0.5)); } S.add(im); }
+    for (let i = 0; i < im.count; i++) { const x = (Math.floor(i / 14) + 0.31 + rnd() * 0.13) * GAP; im.setMatrixAt(i, M.compose(P.set(x, 0.1 + rnd() * 0.5, -1 + rnd() * 10), Q, Z)); im.setColorAt(i, C.set('#8a7d74').multiplyScalar(0.7 + rnd() * 0.5)); } S.add(im); }
 
   // the logo, asleep under the lake
   const logo = new T.Group(), clay = stone({ color: '#c94a2f' });
